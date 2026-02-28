@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://mr2h0q2fct5i"]
+
+[ext_resource type="Texture2D" uid="uid://bm0wfkxn1i8oq" path="res://assets/Porta.png" id="1_fctyj"]
+[ext_resource type="Script" uid="uid://dx7w6hqgwf7g2" path="res://scenes/porta.gd" id="1_hlcnn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hlcnn"]
+size = Vector2(40, 51)
+
+[node name="Porta" type="StaticBody2D" unique_id=164493432]
+script = ExtResource("1_hlcnn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1863348476]
+position = Vector2(356.1875, 114.8125)
+scale = Vector2(0.04297087, 0.04297087)
+texture = ExtResource("1_fctyj")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1015710307]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1627959670]
+position = Vector2(355, 113.5)
+shape = SubResource("RectangleShape2D_hlcnn")

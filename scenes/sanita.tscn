@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b04xmp4h4s6ew"]
+
+[ext_resource type="Texture2D" uid="uid://1vm6p5mbsawy" path="res://assets/Sanita.png" id="1_1ujjt"]
+[ext_resource type="Script" uid="uid://bk57y1gq87481" path="res://scenes/sanita.gd" id="1_sgqkr"]
+[ext_resource type="Texture2D" uid="uid://doswjkvfgagsg" path="res://assets/Sanita_Entupida.png" id="3_pucbs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pucbs"]
+radius = 24.020824
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sgqkr"]
+radius = 21.0
+
+[node name="sanita" type="StaticBody2D" unique_id=1531584227]
+script = ExtResource("1_sgqkr")
+
+[node name="SanitaNormal" type="Sprite2D" parent="." unique_id=2024080499]
+position = Vector2(57.90625, 601.09375)
+scale = Vector2(0.01844981, 0.01844981)
+texture = ExtResource("1_1ujjt")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=690674427]
+position = Vector2(-1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1721297306]
+position = Vector2(59, 599)
+shape = SubResource("CircleShape2D_pucbs")
+
+[node name="Label" type="Label" parent="." unique_id=303007762]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Pressione E para sabotar a sanita"
+
+[node name="SanitaEntupida" type="Sprite2D" parent="." unique_id=1271400013]
+position = Vector2(58.218754, 600.78125)
+scale = Vector2(0.020271184, 0.018112525)
+texture = ExtResource("3_pucbs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=608704333]
+position = Vector2(58, 600)
+shape = SubResource("CircleShape2D_sgqkr")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

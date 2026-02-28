@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dtqyetv2ebuyd"]
+
+[ext_resource type="Texture2D" uid="uid://dg5jdrs74ytev" path="res://assets/empregada.png" id="1_nlijk"]
+
+[sub_resource type="GDScript" id="GDScript_nlijk"]
+script/source = "extends CharacterBody2D
+
+var player_perto = false
+
+func _ready():
+	print(\"Consola: Empregada pronta e à espera.\")
+
+# LIGA O SINAL body_entered DA Area2D (DetectorPlayer) AQUI
+func _on_detector_player_body_entered(body):
+	if body.name == \"player\":
+		player_perto = true
+		print(\"Consola: O player aproximou-se da empregada!\")
+
+# LIGA O SINAL body_exited DA Area2D (DetectorPlayer) AQUI
+func _on_detector_player_body_exited(body):
+	if body.name == \"player\":
+		player_perto = false
+		print(\"Consola: O player fugiu da empregada.\")
+
+func _process(_delta):
+	# Usando o SPACE (interact) que configurámos
+	if player_perto and Input.is_action_just_pressed(\"interact\"):
+		interagir()
+
+func interagir():
+	print(\"Empregada: 'O que é que fizeste à sanita?!'\")
+	# Aqui podes meter animações ou mudar a imagem dela para zangada
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8b16d"]
+radius = 50.01
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nlijk"]
+radius = 52.69725
+
+[node name="empregada" type="CharacterBody2D" unique_id=1658847162]
+script = SubResource("GDScript_nlijk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=867777491]
+position = Vector2(421.5, 369.5)
+scale = Vector2(0.28611112, 0.28611112)
+texture = ExtResource("1_nlijk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=778681572]
+position = Vector2(421, 373)
+shape = SubResource("CircleShape2D_8b16d")
+
+[node name="DetectorPlayer" type="Area2D" parent="." unique_id=1324611022]
+position = Vector2(2, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectorPlayer" unique_id=271070488]
+position = Vector2(419, 371)
+shape = SubResource("CircleShape2D_nlijk")
+
+[connection signal="body_entered" from="DetectorPlayer" to="." method="_on_detector_player_body_entered"]
+[connection signal="body_exited" from="DetectorPlayer" to="." method="_on_detector_player_body_exited"]
